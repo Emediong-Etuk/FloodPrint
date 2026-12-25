@@ -277,6 +277,18 @@ Notes:
 - **Storage is not persistent on Streamlit Community Cloud:** SQLite and uploaded photos can be lost on redeploy or restart. For real use, move to a hosted database and object storage.
 - The vision model downloads on first use (~30–60 s). The outbound hosts needed are `api.open-meteo.com`, `github.com` (weights), and the map tile servers in the browser.
 
+## How it was built
+
+**1. The models and data services.** The photo classifier, flood risk model and weather data came first, with the first pages to show them.
+
+**2. Choosing honest training data.** The classifier uses photos whose labels were checked by people, including rivers, lakes and rain that are *not* floods. The risk model learns from past rainfall and recorded floods. What it predicts was defined before training, and the final test period was kept aside until the model was chosen.
+
+**3. Remembering floods.** The Intelligence, Memory and Admin pages turn single reports into neighbourhood history and hotspots. A person reviews each report, and the AI never marks one as verified.
+
+**4. Tests and evaluation.** A test suite was added with these pages. The README then reported the results, including the parts that have not been validated.
+
+**5. Fixing it for real use.** The original map background began to need an API key, so it was replaced with OpenStreetMap, which doesn't. Weather errors were rewritten in plain language.
+
 ## 15. Known limitations
 
 - The risk model shows limited skill and has not been validated for street flooding in Port Harcourt (see §10.2).
